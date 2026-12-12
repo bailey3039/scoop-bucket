@@ -1,0 +1,18 @@
+{
+    "version": "1.2.0",
+    "description": "CSV Cleaner Lite (free, up to 50 rows): clean messy CSV files locally - trim whitespace, drop empty rows, remove duplicate rows, lowercase email columns.",
+    "homepage": "https://github.com/bailey3039/csv-cleaner-toolkit",
+    "license": "MIT",
+    "url": "https://github.com/bailey3039/csv-cleaner-toolkit/releases/download/v1.2.0/csv-cleaner-lite-1.2.0-windows.zip",
+    "hash": "7a12f71e8b53cae8084f0a72fa4922044c8dc933a2bd1cd4c325624a8eda928f",
+    "bin": "csv-cleaner.exe",
+    "checkver": {
+        "github": "https://github.com/bailey3039/csv-cleaner-toolkit"
+    },
+    "autoupdate": {
+        "url": "https://github.com/bailey3039/csv-cleaner-toolkit/releases/download/v$version/csv-cleaner-lite-$version-windows.zip",
+        "hash": {
+            "url": "$url.sha256"
+        }
+    }
+}
