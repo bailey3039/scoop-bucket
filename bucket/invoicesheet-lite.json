@@ -1,0 +1,26 @@
+{
+    "version": "0.1.0",
+    "description": "InvoiceSheet Lite (free, up to 10 PDF files per run): convert a folder of supplier invoice PDFs into one clean Excel workbook locally. No uploads.",
+    "homepage": "https://github.com/bailey3039/invoicesheet",
+    "license": "MIT",
+    "depends": "python",
+    "url": "https://files.pythonhosted.org/packages/2d/cc/f0195a67d3075337f20fb74a96e5ab0bdb7179088975b4f4df06431fda7c/invoicesheet_lite-0.1.0.tar.gz",
+    "hash": "ff837c9fea67d1a10d00f81ca8bcc6fce074a8822e4a3f28d4bb0ab1ddf29e15",
+    "extract_dir": "invoicesheet_lite-0.1.0",
+    "installer": {
+        "script": [
+            "python -m pip install --disable-pip-version-check --target \"$dir\\vendor\" pypdf openpyxl",
+            "if ($LASTEXITCODE -ne 0) { throw 'pip install of pypdf/openpyxl failed' }"
+        ]
+    },
+    "post_install": [
+        "$shim = @('@echo off', 'set \"PYTHONPATH=%~dp0src;%~dp0vendor;%PYTHONPATH%\"', 'python \"%~dp0src\\invoicesheet_lite\\cli.py\" %*')",
+        "Set-Content -Path \"$dir\\invoicesheet-lite.cmd\" -Value $shim -Encoding Ascii"
+    ],
+    "bin": "invoicesheet-lite.cmd",
+    "checkver": {
+        "url": "https://pypi.org/pypi/invoicesheet-lite/json",
+        "jsonpath": "$.info.version"
+    },
+    "notes": "Free lite tier: up to 10 PDF files per run. Full InvoiceSheet ($29): https://payhip.com/b/RpDMK?utm_campaign=scoop_bucket Bundle with CSV Cleaner Toolkit ($39): https://bailey3039.gumroad.com/l/pfjeif?utm_campaign=scoop_bucket"
+}
